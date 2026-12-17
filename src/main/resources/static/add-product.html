@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WarrantyVault | Add Product</title>
+    <link rel="stylesheet" href="/add-product.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <h1>WarrantyVault</h1>
+        <button type="button" onclick="window.location.href='/dashboard.html'">
+            Dashboard
+        </button>
+    </header>
+
+    <main class="container">
+
+        <section class="form-container">
+
+            <h2>Add New Product</h2>
+            <p>Enter your purchase and warranty details.</p>
+
+            <form id="productForm">
+
+                <label for="productName">Product Name</label>
+                <input type="text" id="productName"
+                       placeholder="Example: Refrigerator" required>
+
+                <label for="brand">Brand</label>
+                <input type="text" id="brand"
+                       placeholder="Example: Samsung">
+
+                <label for="modelNumber">Model Number</label>
+                <input type="text" id="modelNumber"
+                       placeholder="Enter model number">
+
+                <label for="purchaseDate">Purchase Date</label>
+                <input type="date" id="purchaseDate" required>
+
+                <label for="purchasePrice">Purchase Price (₹)</label>
+                <input type="number" id="purchasePrice"
+                       min="0" step="0.01" placeholder="Enter price" required>
+
+                <label for="warrantyDurationMonths">
+                    Warranty Duration (Months)
+                </label>
+                <input type="number" id="warrantyDurationMonths"
+                       min="1" step="1" placeholder="Example: 24" required>
+
+                <label for="description">Description</label>
+                <textarea id="description"
+                          placeholder="Additional product details"></textarea>
+
+                <button type="submit" id="saveProductBtn">
+                    Save Product
+                </button>
+
+                <p id="message"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script src="/add-product.js"></script>
+
+</body>
+</html>

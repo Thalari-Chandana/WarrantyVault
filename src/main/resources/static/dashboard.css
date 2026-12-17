@@ -1,0 +1,880 @@
+
+/* =========================================
+   WARRANTYVAULT - RESPONSIVE DASHBOARD
+========================================= */
+
+/* 1. GLOBAL RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #075743;
+    --primary-dark: #064331;
+    --primary-light: #e8f5ef;
+    --accent: #b7e4ce;
+    --background: #f4f8f5;
+    --white: #ffffff;
+    --text: #183b30;
+    --muted: #718078;
+    --border: #e1eae4;
+    --danger: #dc3545;
+    --shadow: 0 8px 25px rgba(15,  sixty, 45, 0.06);
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+/* 2. NAVBAR */
+.navbar {
+    background: linear-gradient(120deg, #064331, #087653);
+    color: var(--white);
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 4px 18px rgba(6, 67, 49, 0.15);
+}
+
+.navbar h1 {
+    font-size: 26px;
+    font-weight: 750;
+    letter-spacing: 0.4px;
+}
+
+#logoutBtn {
+    background: #f4e8d1;
+    color: var(--primary-dark);
+    border: 1px solid transparent;
+}
+
+#logoutBtn:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+/* 3. COMMON BUTTONS */
+button {
+    border: none;
+    padding: 11px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 650;
+    font-family: inherit;
+    transition: 0.25s ease;
+}
+
+button:focus-visible {
+    outline: 3px solid #80c9a7;
+    outline-offset: 3px;
+}
+
+/* 4. MAIN CONTAINER */
+.container {
+    width: 100%;
+    max-width: 1250px;
+    margin: 38px auto;
+    padding: 0 25px;
+}
+
+/* 5. WELCOME SECTION */
+.welcome {
+    margin-bottom: 30px;
+}
+
+.welcome h2 {
+    font-size: clamp(23px, 3vw, 30px);
+    font-weight: 750;
+    margin-bottom: 8px;
+    color: var(--primary-dark);
+}
+
+.welcome p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* 6. DASHBOARD SUMMARY CARDS */
+.summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+    background: var(--white);
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(15, 60, 45, 0.10);
+}
+
+.card h3 {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.card p {
+    font-size: 34px;
+    font-weight: 750;
+    color: var(--primary);
+}
+
+/* Dashboard card selection */
+.dashboard-card {
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.dashboard-card.active-card {
+    border: 2px solid var(--primary);
+    background: var(--primary-light);
+    box-shadow: 0 5px 18px rgba(7, 87, 67, 0.12);
+}
+
+/* 7. PRODUCTS SECTION */
+.products {
+    width: 100%;
+    background: var(--white);
+    padding: 28px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    scroll-margin-top: 25px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    color: var(--primary-dark);
+    font-size: 21px;
+    font-weight: 700;
+}
+
+#addProductBtn {
+    background: var(--primary);
+    color: var(--white);
+}
+
+#addProductBtn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* 8. PRODUCT TOOLBAR */
+.product-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 24px 0 16px;
+}
+
+.product-search {
+    width: 350px;
+    max-width: 100%;
+    height: 46px;
+    padding: 0 15px;
+    border: 1px solid #d5e1d9;
+    border-radius: 9px;
+    background: var(--white);
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.product-search:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(7, 87, 67, 0.10);
+}
+
+.product-count {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* 9. PRODUCT TABLE */
+.table-wrapper {
+    width: 100%;
+    margin-top: 12px;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--white);
+    -webkit-overflow-scrolling: touch;
+}
+
+.product-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    table-layout: auto;
+    background: var(--white);
+}
+
+.product-table thead th {
+    padding: 17px 18px;
+    background: var(--primary);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 650;
+    text-align: left;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+}
+
+.product-table tbody td {
+    padding: 17px 18px;
+    border-bottom: 1px solid #edf2ee;
+    color: #52645a;
+    font-size: 14px;
+    text-align: left;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.product-table tbody tr:nth-child(even) {
+    background: #f8fbf9;
+}
+
+.product-table tbody tr:hover {
+    background: #edf8f1;
+}
+
+.product-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.product-table td:last-child {
+    min-width: 260px;
+}
+
+/* Product name */
+.product-name-cell strong {
+    display: block;
+    color: #183b30;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.product-name-cell small {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* 10. WARRANTY STATUS BADGES */
+.status-badge {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-active {
+    background: #d8f5e5;
+    color: #087443;
+}
+
+.status-warning {
+    background: #fff1cc;
+    color: #996000;
+}
+
+.status-expired {
+    background: #ffe1e3;
+    color: #b42332;
+}
+
+.status-unknown {
+    background: #e9eef0;
+    color: #52616a;
+}
+
+/* 11. PRODUCT ACTION BUTTONS */
+.delete-product-btn,
+.edit-product-btn,
+.service-history-btn {
+    display: inline-block;
+    padding: 9px 13px;
+    margin: 3px 5px 3px 0;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.edit-product-btn {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+.edit-product-btn:hover {
+    background: #166534;
+    color: white;
+}
+
+.service-history-btn {
+    background: #dbeafe;
+    color: #1d4ed8;
+    border: 1px solid #93c5fd;
+}
+
+.service-history-btn:hover {
+    background: #1d4ed8;
+    color: white;
+}
+
+.delete-product-btn {
+    background: #fff1f2;
+    color: #be123c;
+    border: 1px solid #fecaca;
+}
+
+.delete-product-btn:hover {
+    background: #be123c;
+    color: white;
+}
+
+.delete-product-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* 12. EMPTY AND NO-RESULT STATES */
+#productList {
+    padding: 20px;
+    background: #f7faf8;
+    border-radius: 9px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.no-results {
+    padding: 35px !important;
+    text-align: center !important;
+    color: var(--muted) !important;
+}
+
+.empty-products {
+    padding: 35px;
+    margin-top: 20px;
+    border: 1px dashed #b9cec1;
+    border-radius: 12px;
+    background: #f7faf8;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* 13. SERVICE HISTORY MODAL */
+.service-modal[hidden] {
+    display: none !important;
+}
+
+.service-modal {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 99999;
+    background: rgba(5, 35, 25, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-y: auto;
+    backdrop-filter: blur(4px);
+}
+
+.service-modal-content {
+    background: white;
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.service-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.service-modal-header h2 {
+    color: var(--primary-dark);
+    font-size: 21px;
+}
+
+#closeServiceModal {
+    border: none;
+    background: transparent;
+    color: #64756c;
+    font-size: 28px;
+    cursor: pointer;
+    padding: 3px 9px;
+}
+
+#closeServiceModal:hover {
+    color: var(--danger);
+}
+
+/* Service form */
+#serviceHistoryForm {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: 20px;
+}
+
+#serviceHistoryForm label {
+    font-weight: 650;
+    color: var(--text);
+    font-size: 14px;
+}
+
+#serviceHistoryForm input,
+#serviceHistoryForm textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d5e1d9;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+#serviceHistoryForm input:focus,
+#serviceHistoryForm textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(7, 87, 67, 0.09);
+}
+
+#serviceHistoryForm textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+#saveServiceBtn {
+    padding: 13px;
+    background: var(--primary);
+    color: white;
+    border-radius: 8px;
+}
+
+#saveServiceBtn:hover {
+    background: var(--primary-dark);
+}
+
+#serviceHistoryList {
+    margin-top: 18px;
+}
+
+.service-record {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 17px;
+    margin-bottom: 12px;
+    background: #fbfdfb;
+}
+
+/* 14. SMOOTH INTERACTIONS */
+button,
+.card,
+.product-table tbody tr {
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* =========================================
+   15. TABLET RESPONSIVENESS
+========================================= */
+@media (max-width: 900px) {
+    .container {
+        margin: 30px auto;
+        padding: 0 20px;
+    }
+
+    .products {
+        padding: 22px;
+    }
+
+    .summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================
+   16. MOBILE RESPONSIVENESS
+========================================= */
+@media (max-width: 600px) {
+    .navbar {
+        padding: 16px 5%;
+        gap: 10px;
+    }
+
+    .navbar h1 {
+        font-size: 21px;
+    }
+
+    #logoutBtn {
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+
+    .container {
+        margin: 25px auto;
+        padding: 0 14px;
+    }
+
+    .welcome {
+        margin-bottom: 22px;
+    }
+
+    .welcome h2 {
+        font-size: 23px;
+    }
+
+    .welcome p {
+        font-size: 13px;
+    }
+
+    .summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+
+    .card {
+        padding: 18px 15px;
+        border-radius: 12px;
+    }
+
+    .card h3 {
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
+
+    .card p {
+        font-size: 27px;
+    }
+
+    .products {
+        padding: 17px 13px;
+        border-radius: 12px;
+    }
+
+    .section-heading {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+    }
+
+    #addProductBtn {
+        width: 100%;
+    }
+
+    .product-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin: 18px 0 14px;
+    }
+
+    .product-search {
+        width: 100%;
+        height: 44px;
+    }
+
+    .product-count {
+        text-align: right;
+        font-size: 12px;
+    }
+
+    .product-table {
+        min-width: 1000px;
+    }
+
+    .product-table thead th,
+    .product-table tbody td {
+        padding: 14px 13px;
+        font-size: 12px;
+    }
+
+    .service-modal {
+        padding: 10px;
+        align-items: center;
+    }
+
+    .service-modal-content {
+        padding: 19px;
+        max-height: 94vh;
+        border-radius: 12px;
+    }
+
+    .service-modal-header h2 {
+        font-size: 18px;
+    }
+}
+
+/* =========================================
+   17. SMALL MOBILE DEVICES
+========================================= */
+@media (max-width: 380px) {
+    .navbar h1 {
+        font-size: 18px;
+    }
+
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 17px;
+    }
+
+    .welcome h2 {
+        font-size: 21px;
+    }
+
+    .products {
+        padding: 14px 10px;
+    }
+
+    .service-modal-content {
+        padding: 15px;
+    }
+}
+
+/* =========================================
+   18. REDUCED MOTION ACCESSIBILITY
+========================================= */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+/* =========================================
+   WARRANTYVAULT - VIEW AND COPY BUTTONS
+========================================= */
+
+/* View Invoice and View Warranty buttons */
+.view-invoice-btn,
+.view-warranty-btn,
+.view-document-btn {
+    display: inline-block;
+    padding: 9px 14px;
+    margin: 3px 5px 3px 0;
+    background: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #7dd3fc;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.view-invoice-btn:hover,
+.view-warranty-btn:hover,
+.view-document-btn:hover {
+    background: #0369a1;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Copy Warranty Details button */
+.copy-warranty-btn,
+.copy-btn {
+    display: inline-block;
+    padding: 9px 14px;
+    margin: 3px 5px 3px 0;
+    background: #f3e8ff;
+    color: #7e22ce;
+    border: 1px solid #d8b4fe;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.copy-warranty-btn:hover,
+.copy-btn:hover {
+    background: #7e22ce;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Button disabled state */
+.view-invoice-btn:disabled,
+.view-warranty-btn:disabled,
+.copy-warranty-btn:disabled,
+.copy-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Better spacing for all product action buttons */
+.product-table td:last-child button {
+    margin: 4px 5px 4px 0;
+}
+
+/* Mobile action buttons */
+@media (max-width: 600px) {
+    .view-invoice-btn,
+    .view-warranty-btn,
+    .view-document-btn,
+    .copy-warranty-btn,
+    .copy-btn {
+        padding: 9px 11px;
+        font-size: 11px;
+    }
+}
+
+/* =====================================
+   INVOICE AND WARRANTY BUTTON HOVER EFFECTS
+===================================== */
+
+.invoice-view-btn,
+.invoice-delete-btn,
+.invoice-upload-btn,
+.warranty-view-btn,
+.warranty-upload-btn {
+    border: none;
+    padding: 8px 13px;
+    margin: 4px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: inline-block;
+}
+
+/* VIEW INVOICE AND VIEW WARRANTY */
+
+.invoice-view-btn,
+.warranty-view-btn {
+    background: #e2f3e9;
+    color: #176b43;
+    border: 1px solid #b9dfc8;
+}
+
+.invoice-view-btn:hover,
+.warranty-view-btn:hover {
+    background: #176b43;
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(23, 107, 67, 0.25);
+}
+
+/* UPLOAD INVOICE AND UPLOAD WARRANTY */
+
+.invoice-upload-btn,
+.warranty-upload-btn {
+    background: #176b43;
+    color: #ffffff;
+    border: 1px solid #176b43;
+}
+
+.invoice-upload-btn:hover,
+.warranty-upload-btn:hover {
+    background: #0e4d30;
+    border-color: #0e4d30;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(14, 77, 48, 0.3);
+}
+
+/* DELETE INVOICE */
+
+.invoice-delete-btn {
+    background: #fff0ed;
+    color: #c0392b;
+    border: 1px solid #f2c4bd;
+}
+
+.invoice-delete-btn:hover {
+    background: #c0392b;
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(192, 57, 43, 0.25);
+}
+
+/* CLICK EFFECT */
+
+.invoice-view-btn:active,
+.invoice-delete-btn:active,
+.invoice-upload-btn:active,
+.warranty-view-btn:active,
+.warranty-upload-btn:active {
+    transform: scale(0.95);
+}
+
+/* DISABLED STATE */
+
+.invoice-view-btn:disabled,
+.invoice-delete-btn:disabled,
+.invoice-upload-btn:disabled,
+.warranty-view-btn:disabled,
+.warranty-upload-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
